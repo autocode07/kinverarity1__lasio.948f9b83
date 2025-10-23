@@ -682,15 +682,11 @@ class SectionParser(object):
         # those cases a Las3 file would end up parsed as a Las2 file or
         # partially parsed as a Las2 file.
         if version == 3.0 and is_like_las3_section:
-            self.func = self.metadata
             self.section_name2 = title
-            self.default_order = "value:descr"
             self.orders = {}
         elif title.upper().startswith("~C"):
-            self.func = self.curves
             self.section_name2 = "Curves"
         elif title.upper().startswith("~P"):
-            self.func = self.params
             self.section_name2 = "Parameter"
         elif title.upper().startswith("~W"):
             self.func = self.metadata
@@ -701,7 +697,6 @@ class SectionParser(object):
         else:
             logger.info("Unknown section name {}".format(title.upper()))
             self.func = self.metadata
-            self.section_name2 = title
             self.default_order = "value:descr"
             self.orders = {}
 
@@ -712,7 +707,6 @@ class SectionParser(object):
 
         if self.section_name2 in defs[self.version]:
             section_orders = defs[self.version][self.section_name2]
-            self.default_order = section_orders[0]  #
             self.orders = {}
             for order, mnemonics in section_orders[1:]:
                 for mnemonic in mnemonics:
