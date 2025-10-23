@@ -654,7 +654,7 @@ def parse_header_items_section(
     return section
 
 
-class SectionParser(object):
+class SectionParser():
 
     """Parse lines from header sections.
 
