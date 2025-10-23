@@ -753,14 +753,6 @@ class SectionParser(object):
             x = re.sub(pattern, sub, x)
         except:
             pass
-
-        try:
-            return np.int(x)
-        except:
-            try:
-                x = np.float(x)
-            except:
-                return default
         if np.isfinite(x):
             return x
         else:
