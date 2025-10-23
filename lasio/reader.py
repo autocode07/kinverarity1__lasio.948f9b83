@@ -425,41 +425,11 @@ def read_data_section_iterative(
 
     logger.debug("Read {} items in data section".format(len(array)))
 
-    # Cater for situations where the data section is empty.
-    if len(array) == 0:
-        logger.warning("Data section is empty therefore setting n_columns to zero")
-        n_columns = 0
-
-    # Re-shape the 1D array to a 2D array.
-    if n_columns > 0:
-        logger.debug("Attempt re-shape to {} columns".format(n_columns))
-        try:
-            array = np.reshape(array, (-1, n_columns))
-        except ValueError as exception:
-            error_message = "Cannot reshape ~A data size {0} into {1} columns".format(
-                array.shape, n_columns
-            )
-            if sys.version_info.major < 3:
-                exception.message = error_message
-                raise exception
-            else:
-                raise ValueError(error_message).with_traceback(exception.__traceback__)
-
     # Identify how many columns have actually been found.
     if len(array.shape) < 2:
         arr_n_cols = 0
     else:
         arr_n_cols = array.shape[1]
-
-    # Identify what the appropriate data types should be for each column based on the first
-    # row of the data.
-    if dtypes == "auto":
-        if len(array) > 0:
-            dtypes = identify_dtypes_from_data(array[0, :])
-        else:
-            dtypes = []
-    elif dtypes is False:
-        dtypes = [str for n in range(arr_n_cols)]
 
     # Iterate over each column, convert to the appropriate dtype (if possible)
     # and then yield the data column.
