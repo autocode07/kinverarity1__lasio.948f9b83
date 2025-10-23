@@ -829,12 +829,15 @@ class SectionParser(object):
         :func:`lasio.reader.read_header_line`.
 
         """
-        return HeaderItem(
+        value = self.num(keys["value"])
+    
+        item = HeaderItem(
             keys["name"],  # mnemonic
             self.strip_brackets(keys["unit"]),  # unit
-            self.num(keys["value"]),  # value
+            value,  # value
             keys["descr"],  # descr
         )
+        return item
 
 
 def read_line(*args, **kwargs):

@@ -62,10 +62,11 @@ class HeaderItem(OrderedDict):
 
     @property
     def useful_mnemonic(self):
-        if self.original_mnemonic.strip() == "":
-            return "UNKNOWN"
-        else:
+        """TODO: Implement this function"""
+        if self.original_mnemonic and self.original_mnemonic.strip():
             return self.original_mnemonic
+        else:
+            return 'UNKNOWN'
 
     @useful_mnemonic.setter
     def useful_mnemonic(self, value):
